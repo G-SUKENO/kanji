@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="ja">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>かんじクイズ</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <div id="game-container">
+        <audio id="bgm" loop>
+            <source src="sound/bgm1.mp4" type="audio/mp4">
+        </audio>
+        <audio id="se-correct" src="sound/correct.mp3"></audio>
+        <audio id="se-incorrect" src="sound/incorrect.mp3"></audio>
+      <!-- スタート画面 -->
+      <section id="start-screen" class="screen">
+        <h1>かんじクイズ</h1>
+        <p>ぶんしょうの なかの かんじの よみかたを あててね！</p>
+        <button id="start-btn" class="btn primary-btn">スタート！</button>
+      </section>
+
+      <!-- 学年選択画面 -->
+      <section id="grade-selection-screen" class="screen hidden">
+        <h2>がくねんを えらんでね</h2>
+        <div class="grade-buttons">
+            <button class="btn grade-btn" data-grade="1">1ねんせい</button>
+            <button class="btn grade-btn" data-grade="2">2ねんせい</button>
+            <button class="btn grade-btn secondary-btn" data-grade="3">3ねんせい (準備中)</button>
+            <button class="btn grade-btn secondary-btn" data-grade="4">4ねんせい (準備中)</button>
+            <button class="btn grade-btn secondary-btn" data-grade="5">5ねんせい (準備中)</button>
+            <button class="btn grade-btn secondary-btn" data-grade="6">6ねんせい (準備中)</button>
+        </div>
+        <button id="back-to-start-btn" class="btn secondary-btn" style="margin-top: 2rem;">もどる</button>
+      </section>
+
+      <!-- ゲーム画面 -->
+      <section id="game-screen" class="screen hidden">
+        <div id="game-header">
+          <span id="question-counter">もんだい: 1/5</span>
+          <span id="score-display">てんすう: 0</span>
+        </div>
+
+        <div id="question-area">
+          <p id="sentence"></p>
+        </div>
+
+        <div id="input-area">
+          <input
+            type="text"
+            id="answer-input"
+            placeholder="ひらがなで にゅうりょく"
+            autocomplete="off"
+          />
+          <button id="submit-btn" class="btn secondary-btn">こたえる</button>
+          <button id="next-btn" class="btn primary-btn hidden">つぎへ</button>
+        </div>
+
+        <div id="feedback-area" class="hidden">
+          <p id="feedback-message"></p>
+        </div>
+      </section>
+
+      <!-- 結果画面 -->
+      <section id="result-screen" class="screen hidden">
+        <h2>けっか はっぴょう！</h2>
+        <p>あなたの てんすうは...</p>
+        <div id="final-score">0 てん</div>
+        <p id="result-message"></p>
+        <button id="restart-btn" class="btn primary-btn">もういちど</button>
+      </section>
+    </div>
+    <script src="script.js"></script>
+  </body>
+</html>
